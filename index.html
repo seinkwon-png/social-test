@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우디와 버즈의 사회 탐험대 - 5학년 2단원</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+  :root {
+    --sky: #1a1a2e;
+    --mid: #16213e;
+    --accent: #0f3460;
+    --gold: #f5a623;
+    --red: #e94560;
+    --green: #00b894;
+    --blue: #0984e3;
+    --pixel: 'Press Start 2P', monospace;
+    --korean: 'Noto Sans KR', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--sky);
+    color: #fff;
+    font-family: var(--korean);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* STARS BACKGROUND */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.2; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.4); }
+  }
+
+  /* SCANLINE OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.07) 0px,
+      rgba(0,0,0,0.07) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ========================
+     PIXEL ART CHARACTERS
+     ======================== */
+  .character-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 20px 0;
+  }
+
+  .char-woody {
+    width: 60px;
+    height: 90px;
+    position: relative;
+    animation: woody-bounce 0.6s ease-in-out infinite alternate;
+    cursor: pointer;
+  }
+  @keyframes woody-bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-8px); }
+  }
+  .char-woody .hat {
+    width: 50px; height: 14px;
+    background: #8B4513;
+    border-radius: 3px 3px 0 0;
+    margin-left: 5px;
+    position: relative;
+  }
+  .char-woody .hat::before {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: -5px;
+    width: 60px; height: 8px;
+    background: #6B3410;
+    border-radius: 2px;
+  }
+  .char-woody .head {
+    width: 44px; height: 38px;
+    background: #F5C89A;
+    border-radius: 8px;
+    margin: 2px auto 0;
+    position: relative;
+    border: 3px solid #E8A87C;
+  }
+  .char-woody .head .eyes {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 8px 0;
+  }
+  .char-woody .head .eyes span {
+    width: 7px; height: 9px;
+    background: #1a0a00;
+    border-radius: 50%;
+    display: block;
+  }
+  .char-woody .head .mouth {
+    width: 18px; height: 6px;
+    background: #c0392b;
+    border-radius: 0 0 8px 8px;
+    margin: 5px auto 0;
+  }
+  .char-woody .body {
+    width: 44px; height: 30px;
+    background: #F5E642;
+    border-radius: 4px;
+    margin: 0 auto;
+    border: 3px solid #D4C830;
+    position: relative;
+  }
+  .char-woody .body::after {
+    content: 'ANDY';
+    font-family: var(--pixel);
+    font-size: 5px;
+    color: #8B4513;
+    position: absolute;
+    bottom: 2px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .char-woody .legs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .char-woody .legs span {
+    width: 14px; height: 22px;
+    background: #3d5a99;
+    border-radius: 3px;
+  }
+
+  .char-buzz {
+    width: 60px;
+    height: 90px;
+    position: relative;
+    animation: buzz-bounce 0.6s ease-in-out infinite alternate;
+    animation-delay: 0.3s;
+    cursor: pointer;
+  }
+  @keyframes buzz-bounce {
+    from { transform: translateY(0) rotate(-2deg); }
+    to   { transform: translateY(-8px) rotate(2deg); }
+  }
+  .char-buzz .helmet {
+    width: 46px; height: 40px;
+    background: #2c3e50;
+    border-radius: 50% 50% 20% 20%;
+    margin: 0 auto;
+    position: relative;
+    border: 3px solid #34495e;
+  }
+  .char-buzz .helmet::after {
+    content: '';
+    position: absolute;
+    top: 5px; left: 5px;
+    width: 30px; height: 24px;
+    background: rgba(150,220,255,0.5);
+    border-radius: 50% 50% 20% 20%;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .char-buzz .body {
+    width: 44px; height: 32px;
+    background: #27ae60;
+    border-radius: 4px;
+    margin: 0 auto;
+    border: 3px solid #1e8449;
+    position: relative;
+  }
+  .char-buzz .body::before {
+    content: '';
+    position: absolute;
+    top: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, #e74c3c 40%, #922b21 100%);
+    border-radius: 50%;
+    border: 2px solid #fff;
+  }
+  .char-buzz .wings {
+    position: absolute;
+    top: -5px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  .char-buzz .wings span {
+    width: 18px; height: 28px;
+    background: rgba(100,180,255,0.4);
+    border: 2px solid rgba(100,180,255,0.8);
+    border-radius: 50% 0 50% 50%;
+  }
+  .char-buzz .wings span:last-child {
+    transform: scaleX(-1);
+  }
+  .char-buzz .legs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+  }
+  .char-buzz .legs span {
+    width: 14px; height: 20px;
+    background: #27ae60;
+    border-radius: 3px;
+  }
+
+  /* NAME TAGS */
+  .char-name {
+    font-family: var(--pixel);
+    font-size: 8px;
+    text-align: center;
+    margin-top: 6px;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+  }
+
+  /* ========================
+     SCREENS
+     ======================== */
+  .screen {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========================
+     TITLE SCREEN
+     ======================== */
+  #screen-title {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .title-logo {
+    font-family: var(--pixel);
+    font-size: 14px;
+    line-height: 2;
+    color: var(--gold);
+    text-shadow:
+      3px 3px 0 #8B4513,
+      0 0 30px rgba(245,166,35,0.8);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: #74b9ff;
+    text-shadow: 0 0 10px #74b9ff;
+    margin-bottom: 30px;
+  }
+
+  .speech-bubble {
+    background: rgba(255,255,255,0.95);
+    color: #1a1a2e;
+    border-radius: 16px;
+    padding: 18px 24px;
+    margin: 20px auto;
+    max-width: 500px;
+    position: relative;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.8;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 20px rgba(245,166,35,0.4);
+  }
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 9px solid transparent;
+    border-top-color: var(--gold);
+  }
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    bottom: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: rgba(255,255,255,0.95);
+    z-index: 1;
+  }
+
+  /* MENU CARDS */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 30px 0;
+  }
+
+  .menu-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 24px 16px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transition: left 0.5s;
+  }
+  .menu-card:hover::before { left: 100%; }
+  .menu-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(245,166,35,0.25);
+  }
+  .menu-card .card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+    font-family: var(--pixel);
+    font-size: 24px;
+    color: var(--gold);
+  }
+  .menu-card .card-title {
+    font-family: var(--pixel);
+    font-size: 10px;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .menu-card .card-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.5;
+  }
+  .menu-card .card-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 7px;
+    padding: 3px 6px;
+    border-radius: 4px;
+  }
+
+  /* SOUND TOGGLE */
+  .sound-btn {
+    position: fixed;
+    top: 20px; right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    width: 48px; height: 48px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    z-index: 1000;
+    transition: all 0.2s;
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 8px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .sound-btn:hover { background: rgba(255,255,255,0.2); }
+
+  /* ========================
+     QUIZ GAME
+     ======================== */
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .score-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .score-pill {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid var(--gold);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--gold);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), #00cec9);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    position: relative;
+  }
+  .progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(200%); }
+  }
+
+  .question-card {
+    background: linear-gradient(135deg, rgba(9,132,227,0.15), rgba(0,184,148,0.1));
+    border: 2px solid rgba(9,132,227,0.4);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle, rgba(9,132,227,0.3), transparent);
+    border-radius: 50%;
+  }
+
+  .question-label {
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: #74b9ff;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .question-text {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #fff;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .option-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 16px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: var(--korean);
+    color: #fff;
+    transition: all 0.2s;
+    text-align: left;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option-btn .opt-letter {
+    font-family: var(--pixel);
+    font-size: 10px;
+    color: var(--gold);
+    background: rgba(245,166,35,0.15);
+    border-radius: 6px;
+    padding: 4px 8px;
+    flex-shrink: 0;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--blue);
+    background: rgba(9,132,227,0.2);
+    transform: translateX(4px);
+  }
+  .option-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(0,184,148,0.25) !important;
+    animation: correctPulse 0.5s ease;
+  }
+  .option-btn.wrong {
+    border-color: var(--red) !important;
+    background: rgba(233,69,96,0.25) !important;
+    animation: shake 0.4s ease;
+  }
+  @keyframes correctPulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%  { transform: translateX(-8px); }
+    75%  { transform: translateX(8px); }
+  }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 16px;
+    display: none;
+  }
+  .feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+  .feedback-box .fb-char {
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .feedback-box .fb-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .next-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--blue), #6c5ce7);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .next-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(9,132,227,0.4);
+  }
+
+  /* ========================
+     MATCHING GAME
+     ======================== */
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .match-card {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 8px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    color: #fff;
+  }
+  .match-card:hover:not(.matched):not(.selected) {
+    border-color: var(--gold);
+    background: rgba(245,166,35,0.1);
+  }
+  .match-card.selected {
+    border-color: var(--blue);
+    background: rgba(9,132,227,0.2);
+    transform: scale(1.04);
+  }
+  .match-card.matched {
+    border-color: var(--green);
+    background: rgba(0,184,148,0.2);
+    cursor: default;
+    animation: matchPop 0.4s ease;
+  }
+  .match-card.wrong-select {
+    border-color: var(--red);
+    background: rgba(233,69,96,0.2);
+    animation: shake 0.3s ease;
+  }
+  @keyframes matchPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  /* ========================
+     DRAG & SORT GAME
+     ======================== */
+  .sort-container {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .sort-items {
+    flex: 1;
+    min-width: 200px;
+  }
+  .sort-drop-zones {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drag-item {
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: grab;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .drag-item:active { cursor: grabbing; transform: rotate(2deg); }
+  .drag-item.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+
+  .drop-zone {
+    background: rgba(255,255,255,0.04);
+    border: 2px dashed rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 12px;
+    min-height: 52px;
+    transition: all 0.2s;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+  }
+  .drop-zone.drag-over {
+    border-color: var(--gold);
+    background: rgba(245,166,35,0.1);
+  }
+  .drop-zone.filled {
+    border-color: var(--green);
+    background: rgba(0,184,148,0.1);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .drop-zone-label {
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: var(--gold);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* ========================
+     RESULT SCREEN
+     ======================== */
+  #screen-result {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .result-stars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .star-icon {
+    font-family: var(--pixel);
+    font-size: 30px;
+    color: var(--gold);
+    text-shadow: 0 0 20px var(--gold);
+    animation: starPop 0.5s ease forwards;
+    opacity: 0;
+    transform: scale(0);
+  }
+  .star-icon.lit::before { content: '*'; }
+  .star-icon.dim::before { content: '.'; color: rgba(255,255,255,0.2); }
+  @keyframes starPop {
+    to { opacity: 1; transform: scale(1) rotate(15deg); }
+  }
+
+  .result-score {
+    font-family: var(--pixel);
+    font-size: 36px;
+    color: var(--gold);
+    text-shadow: 0 0 30px var(--gold);
+    margin: 10px 0;
+  }
+  .result-msg {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .result-detail {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.8;
+    max-width: 400px;
+    margin: 0 auto 30px;
+  }
+
+  /* ========================
+     BUTTONS
+     ======================== */
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--gold), #e17055);
+    border: none;
+    border-radius: 30px;
+    color: #1a1a2e;
+    font-family: var(--pixel);
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 1px;
+    font-weight: 900;
+    box-shadow: 0 4px 20px rgba(245,166,35,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(245,166,35,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 9px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 12px;
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.15);
+  }
+
+  .back-btn {
+    background: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    color: rgba(255,255,255,0.7);
+    font-family: var(--pixel);
+    font-size: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .back-btn:hover {
+    border-color: #fff;
+    color: #fff;
+  }
+
+  /* COIN DISPLAY */
+  .coin-display {
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--gold);
+    text-shadow: 0 0 10px var(--gold);
+    background: rgba(245,166,35,0.1);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+
+  /* SECTION HEADING */
+  .section-title {
+    font-family: var(--pixel);
+    font-size: 12px;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 24px;
+    text-shadow: 0 0 20px rgba(245,166,35,0.5);
+    line-height: 1.8;
+  }
+
+  /* NOTIFICATION TOAST */
+  .toast {
+    position: fixed;
+    top: 80px; right: 20px;
+    background: rgba(0,0,0,0.85);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-family: var(--pixel);
+    font-size: 9px;
+    color: var(--gold);
+    z-index: 9999;
+    transform: translateX(200%);
+    transition: transform 0.3s ease;
+    max-width: 260px;
+    line-height: 1.6;
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* HEALTH HEARTS */
+  .hearts {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .heart {
+    font-family: var(--pixel);
+    font-size: 14px;
+    color: var(--red);
+    text-shadow: 0 0 8px var(--red);
+    transition: all 0.3s;
+  }
+  .heart.empty { color: rgba(255,255,255,0.2); text-shadow: none; }
+  .heart::before { content: '<3'; }
+
+  /* MINI MAP */
+  .stage-map {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .stage-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+    transition: all 0.3s;
+  }
+  .stage-dot.done {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .stage-dot.current {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #1a1a2e;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(245,166,35,0); }
+  }
+
+  /* COMBO DISPLAY */
+  .combo-display {
+    font-family: var(--pixel);
+    font-size: 8px;
+    color: var(--red);
+    animation: comboAnim 0.5s ease;
+  }
+  @keyframes comboAnim {
+    0%   { transform: scale(0.5); opacity: 0; }
+    50%  { transform: scale(1.3); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* MODE TAG */
+  .mode-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: var(--pixel);
+    font-size: 7px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .title-logo { font-size: 10px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .match-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-title { font-size: 9px; }
+  }
+
+  /* MASCOT FLOATING */
+  .floating-mascot {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 500;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .floating-mascot:hover { transform: scale(1.1); }
+  .mascot-bubble {
+    position: absolute;
+    bottom: 110%;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    color: #1a1a2e;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 2px solid var(--gold);
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .floating-mascot:hover .mascot-bubble { display: block; }
+
+  /* FLICKER ANIM */
+  @keyframes flicker {
+    0%, 95%, 100% { opacity: 1; }
+    96% { opacity: 0.4; }
+    97% { opacity: 1; }
+    98% { opacity: 0.3; }
+    99% { opacity: 1; }
+  }
+  .flicker { animation: flicker 4s infinite; }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- SOUND TOGGLE -->
+<button class="sound-btn" id="soundToggle" onclick="toggleSound()">
+  SFX<br>ON
+</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FLOATING MASCOT -->
+<div class="floating-mascot" id="floatMascot">
+  <div class="mascot-bubble" id="mascotTip">힌트가 필요하면 클릭!</div>
+  <div class="char-buzz" style="transform:scale(0.8)">
+    <div style="position:relative">
+      <div class="wings">
+        <span></span><span></span>
+      </div>
+    </div>
+    <div class="helmet"></div>
+    <div class="body"></div>
+    <div class="legs"><span></span><span></span></div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- =====================
+       TITLE SCREEN
+       ===================== -->
+  <div id="screen-title" class="screen active">
+    <br>
+    <div class="title-logo flicker">
+      우디와 버즈의<br>
+      사회 탐험대
+    </div>
+    <div class="subtitle">-- 5학년 2단원 기후 x 인구 --</div>
+
+    <div class="character-wrap">
+      <div>
+        <div class="char-woody">
+          <div class="hat"></div>
+          <div class="head">
+            <div class="eyes"><span></span><span></span></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="body"></div>
+          <div class="legs"><span></span><span></span></div>
+        </div>
+        <div class="char-name">WOODY</div>
+      </div>
+      <div>
+        <div class="char-buzz" style="position:relative">
+          <div class="wings"><span></span><span></span></div>
+          <div class="helmet"></div>
+          <div class="body"></div>
+          <div class="legs"><span></span><span></span></div>
+        </div>
+        <div class="char-name">BUZZ</div>
+      </div>
+    </div>
+
+    <div class="speech-bubble">
+      안녕! 나는 우디야! 버즈와 함께 우리나라의 기후와 인구에 대해 탐험을 떠나자!<br>
+      <small style="color:#666;font-size:12px">퀴즈와 게임으로 5학년 2단원을 정복해봐!</small>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="startQuiz('climate')">
+        <div class="card-icon">[SUN]</div>
+        <div class="card-title">기후 퀴즈 탐험</div>
+        <div class="card-desc">우리나라 기후, 계절, 자연재해, 기후변화에 대한 퀴즈!</div>
+        <div class="card-badge">10문제</div>
+      </div>
+      <div class="menu-card" onclick="startQuiz('population')">
+        <div class="card-icon">[MAP]</div>
+        <div class="card-title">인구 퀴즈 탐험</div>
+        <div class="card-desc">인구 분포, 도시화, 수도권 집중 문제를 알아보자!</div>
+        <div class="card-badge">10문제</div>
+      </div>
+      <div class="menu-card" onclick="startMatching()">
+        <div class="card-icon">[CARD]</div>
+        <div class="card-title">매칭 게임</div>
+        <div class="card-desc">개념과 설명을 짝지어봐! 버즈가 응원해!</div>
+        <div class="card-badge">신규</div>
+      </div>
+      <div class="menu-card" onclick="startSort()">
+        <div class="card-icon">[SORT]</div>
+        <div class="card-title">분류 게임</div>
+        <div class="card-desc">문제를 올바른 카테고리에 드래그&드롭으로 분류해봐!</div>
+        <div class="card-badge">신규</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px">
+      <div style="font-family:var(--pixel);font-size:8px;color:rgba(255,255,255,0.4)">
+        * 소리 버튼으로 효과음 ON/OFF 가능
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================
+       QUIZ SCREEN
+       ===================== -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()">[ BACK ]</button>
+      <div class="score-bar">
+        <div class="hearts" id="heartsDisplay"></div>
+        <div class="score-pill" id="scoreDisplay">SCORE: 0</div>
+        <div class="coin-display" id="comboDisplay">COMBO x1</div>
+      </div>
+    </div>
+
+    <div class="stage-map" id="stageMap"></div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="question-card">
+      <span class="question-label" id="questionLabel">QUESTION 1/10</span>
+      <div class="question-text" id="questionText">문제 로딩중...</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+        <span style="font-family:var(--pixel);font-size:7px;color:var(--gold)">출제:</span>
+        <span id="questionChar" style="font-family:var(--pixel);font-size:7px;color:#74b9ff"></span>
+      </div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="feedback-box" id="feedbackBox">
+      <div class="fb-char" id="feedbackChar"></div>
+      <div class="fb-text" id="feedbackText"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">다음 문제 --&gt;</button>
+    </div>
+  </div>
+
+  <!-- =====================
+       MATCHING SCREEN
+       ===================== -->
+  <div id="screen-match" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()">[ BACK ]</button>
+      <div class="score-bar">
+        <div class="score-pill" id="matchScore">MATCH: 0/6</div>
+        <div class="score-pill" id="matchTimer">TIME: 60</div>
+      </div>
+    </div>
+
+    <div class="section-title">개념 매칭 게임<br>
+      <span style="font-size:8px;color:rgba(255,255,255,0.6)">같은 짝을 찾아 클릭!</span>
+    </div>
+
+    <div class="match-grid" id="matchGrid"></div>
+
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn-secondary" onclick="resetMatching()">[ 다시 하기 ]</button>
+    </div>
+  </div>
+
+  <!-- =====================
+       SORT SCREEN
+       ===================== -->
+  <div id="screen-sort" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="goHome()">[ BACK ]</button>
+      <div class="score-pill" id="sortScore">SORTED: 0</div>
+    </div>
+
+    <div class="section-title">드래그 분류 게임<br>
+      <span style="font-size:8px;color:rgba(255,255,255,0.6)">카드를 올바른 칸에 드래그하세요!</span>
+    </div>
+
+    <div class="sort-container">
+      <div class="sort-items" id="sortItems">
+        <div style="font-family:var(--pixel);font-size:9px;color:var(--gold);margin-bottom:12px">
+          분류할 항목
+        </div>
+      </div>
+      <div class="sort-drop-zones" id="sortZones"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:20px">
+      <button class="btn-primary" onclick="checkSort()">정답 확인!</button>
+      <button class="btn-secondary" onclick="startSort()">[ 다시 하기 ]</button>
+    </div>
+  </div>
+
+  <!-- =====================
+       RESULT SCREEN
+       ===================== -->
+  <div id="screen-result" class="screen">
+    <br>
+    <div class="section-title">결과 발표!</div>
+
+    <div class="character-wrap" id="resultChar"></div>
+
+    <div class="result-stars" id="resultStars"></div>
+    <div class="result-score" id="resultScore"></div>
+    <div class="result-msg" id="resultMsg"></div>
+    <div class="result-detail" id="resultDetail"></div>
+
+    <div style="text-align:center">
+      <button class="btn-primary" onclick="goHome()">홈으로</button>
+      <button class="btn-secondary" onclick="replayGame()">다시 도전!</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// =============================================
+//  WEB AUDIO - RETRO SOUNDS
+// =============================================
+let audioCtx = null;
+let soundEnabled = true;
+let bgNode = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundToggle').textContent = soundEnabled ? 'SFX\nON' : 'SFX\nOFF';
+  if (!soundEnabled && bgNode) { bgNode.stop(); bgNode = null; }
+  showToast(soundEnabled ? '사운드 ON!' : '사운드 OFF');
+}
+
+function playBeep(freq, dur, type='square', vol=0.15) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(vol, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + dur);
+  } catch(e) {}
+}
+
+function playCoinSound() {
+  if (!soundEnabled) return;
+  [523, 659, 784, 1047].forEach((f, i) => {
+    setTimeout(() => playBeep(f, 0.15, 'square', 0.1), i * 80);
+  });
+}
+
+function playCorrect() {
+  if (!soundEnabled) return;
+  [440, 550, 660, 880].forEach((f,i) => {
+    setTimeout(() => playBeep(f, 0.15, 'sine', 0.12), i * 60);
+  });
+}
+
+function playWrong() {
+  if (!soundEnabled) return;
+  [300, 250, 200].forEach((f,i) => {
+    setTimeout(() => playBeep(f, 0.15, 'sawtooth', 0.1), i * 60);
+  });
+}
+
+function playSelect() {
+  playBeep(440, 0.08, 'square', 0.08);
+}
+
+function playVictory() {
+  if (!soundEnabled) return;
+  const notes = [523,587,659,698,784,880,988,1047];
+  notes.forEach((f,i) => setTimeout(() => playBeep(f, 0.2, 'square', 0.1), i * 100));
+}
+
+function startBGM() {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioCtx();
+    const melody = [262,294,330,349,392,349,330,294,262,294,330,392,440,392,330,262];
+    let t = ctx.currentTime;
+    melody.forEach(f => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = 'square';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.04, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+      o.start(t); o.stop(t + 0.25);
+      t += 0.28;
+    });
+  } catch(e) {}
+}
+
+// =============================================
+//  QUIZ DATA
+// =============================================
+const quizData = {
+  climate: [
+    {
+      q: "기후란 무엇인가요?",
+      opts: [
+        "하루하루의 날씨 변화",
+        "한 지역의 오랜 기간 평균적인 대기 상태",
+        "태풍이나 홍수 같은 자연재해",
+        "지구온난화로 인한 온도 변화"
+      ],
+      ans: 1,
+      char: "우디",
+      explain: "기후는 한 지역에서 오랫동안 반복되는 평균적인 대기 상태를 말해요! 날씨는 하루하루 바뀌지만, 기후는 오랜 기간의 평균이랍니다."
+    },
+    {
+      q: "우리나라에서 여름에 주로 나타나는 기후 특징은?",
+      opts: [
+        "춥고 건조하다",
+        "덥고 습하다",
+        "따뜻하고 건조하다",
+        "차갑고 눈이 많이 온다"
+      ],
+      ans: 1,
+      char: "버즈",
+      explain: "우리나라 여름은 북태평양 고기압의 영향으로 덥고 습해요! 비도 많이 내려서 장마철이 있답니다."
+    },
+    {
+      q: "우리나라에서 봄과 가을에 잘 발생하는 자연현상은?",
+      opts: [
+        "태풍",
+        "홍수",
+        "황사",
+        "폭설"
+      ],
+      ans: 2,
+      char: "우디",
+      explain: "봄과 가을에는 중국에서 날아오는 황사가 자주 발생해요! 황사가 심할 때는 마스크를 꼭 써야 해요."
+    },
+    {
+      q: "여름에 강한 비와 바람을 동반하는 자연재해는?",
+      opts: [
+        "황사",
+        "폭설",
+        "가뭄",
+        "태풍"
+      ],
+      ans: 3,
+      char: "버즈",
+      explain: "태풍은 주로 여름~초가을에 우리나라에 영향을 줘요! 강한 바람과 폭우를 동반해 큰 피해를 줄 수 있어요."
+    },
+    {
+      q: "기후변화의 주요 원인은 무엇인가요?",
+      opts: [
+        "인구 감소",
+        "온실가스 증가",
+        "도시 건설",
+        "농업 감소"
+      ],
+      ans: 1,
+      char: "우디",
+      explain: "기후변화의 주요 원인은 이산화탄소 등 온실가스 증가예요! 공장, 자동차 등에서 나오는 온실가스가 지구를 점점 뜨겁게 해요."
+    },
+    {
+      q: "기후변화를 막기 위해 개인이 할 수 있는 노력이 아닌 것은?",
+      opts: [
+        "대중교통 이용하기",
+        "에너지 절약하기",
+        "일회용품 많이 사용하기",
+        "재활용 분리수거 하기"
+      ],
+      ans: 2,
+      char: "버즈",
+      explain: "일회용품을 많이 쓰면 쓰레기가 늘어나고 온실가스도 증가해요! 개인은 대중교통 이용, 에너지 절약, 분리수거로 기후변화를 막을 수 있어요."
+    },
+    {
+      q: "겨울철 우리나라의 서해안과 강원도 산지에 폭설이 많이 오는 이유는?",
+      opts: [
+        "태평양에서 부는 더운 바람 때문에",
+        "시베리아에서 차가운 바람이 불어오기 때문에",
+        "황사가 눈과 섞이기 때문에",
+        "장마전선이 북상하기 때문에"
+      ],
+      ans: 1,
+      char: "우디",
+      explain: "겨울에는 시베리아에서 차갑고 건조한 바람이 불어와요. 이 바람이 서해를 지나면서 수분을 머금어 서해안과 강원도에 폭설을 만들어요!"
+    },
+    {
+      q: "기후를 구성하는 요소가 아닌 것은?",
+      opts: [
+        "기온",
+        "강수량",
+        "인구 밀도",
+        "바람"
+      ],
+      ans: 2,
+      char: "버즈",
+      explain: "기후의 구성 요소는 기온, 강수량, 바람 등이에요! 인구 밀도는 인구와 관련된 개념이랍니다."
+    },
+    {
+      q: "우리나라에서 여름철 집중호우가 발생할 때 대처 방법으로 옳은 것은?",
+      opts: [
+        "계곡으로 물놀이를 가기",
+        "지하 주차장에 차를 보관하기",
+        "저지대나 침수 위험 지역을 피하기",
+        "창문을 열어 환기를 충분히 하기"
+      ],
+      ans: 2,
+      char: "우디",
+      explain: "집중호우 시에는 저지대나 침수 위험 지역, 계곡 등 위험한 곳을 반드시 피해야 해요! 안전한 곳으로 대피하는 것이 제일 중요해요."
+    },
+    {
+      q: "우리나라가 '사계절이 뚜렷하다'는 것과 관련된 기후 특성은?",
+      opts: [
+        "열대 기후",
+        "대륙성 기후와 계절풍 기후의 영향",
+        "사막 기후",
+        "해양성 기후"
+      ],
+      ans: 1,
+      char: "버즈",
+      explain: "우리나라는 대륙성 기후와 계절풍의 영향을 받아 여름은 덥고 습하고, 겨울은 춥고 건조해요. 덕분에 봄, 여름, 가을, 겨울이 뚜렷하게 나타나요!"
+    }
+  ],
+  population: [
+    {
+      q: "인구 밀도란 무엇인가요?",
+      opts: [
+        "한 나라의 전체 인구 수",
+        "단위 면적(1km2)당 살고 있는 사람 수",
+        "도시와 농촌의 인구 비율",
+        "출생률과 사망률의 차이"
+      ],
+      ans: 1,
+      char: "우디",
+      explain: "인구 밀도는 1km2당 살고 있는 사람 수예요! 인구 밀도가 높을수록 좁은 지역에 많은 사람이 살고 있다는 뜻이에요."
+    },
+    {
+      q: "인구 분포에 영향을 주는 자연적 요인이 아닌 것은?",
+      opts: [
+        "기후",
+        "지형",
+        "하천",
+        "교통"
+      ],
+      ans: 3,
+      char: "버즈",
+      explain: "교통은 인문적 요인이에요! 기후, 지형, 하천은 자연적 요인으로 인구 분포에 영향을 줘요. 살기 좋은 자연환경에 사람이 많이 살아요."
+    },
+    {
+      q: "우리나라 산업화 이후 인구가 급격히 집중된 지역은?",
+      opts: [
+        "농촌 지역",
+        "산악 지역",
+        "수도권 및 대도시",
+        "섬 지역"
+      ],
+      ans: 2,
+      char: "우디",
+      explain: "산업화 이후 일자리를 찾아 사람들이 서울 등 수도권과 대도시로 몰렸어요! 지금도 우리나라 인구의 절반 이상이 수도권에 살아요."
+    },
+    {
+      q: "수도권 인구 과밀로 인한 문제가 아닌 것은?",
+      opts: [
+        "주택 부족",
+        "교통 체증",
+        "시설 감소",
+        "환경 오염"
+      ],
+      ans: 2,
+      char: "버즈",
+      explain: "시설 감소는 인구가 줄어드는 비수도권 지역의 문제예요! 수도권은 사람이 너무 많아서 주택 부족, 교통 체증, 환경 오염 등이 문제가 돼요."
+    },
+    {
+      q: "비수도권(지방) 인구 감소로 나타나는 문제는?",
+      opts: [
+        "주택 가격 상승",
+        "교통 혼잡",
+        "학교, 병원 등 시설 감소",
+        "일자리 증가"
+      ],
+      ans: 2,
+      char: "우디",
+      explain: "인구가 줄어드는 지방에서는 사람이 적어지면서 학교, 병원, 상점 등이 문을 닫는 '지역 소멸' 문제가 나타나요!"
+    },
+    {
+      q: "인구 분포 불균형을 해결하기 위한 정부의 노력은?",
+      opts: [
+        "수도권에 더 많은 기업 유치",
+        "공공기관의 지방 이전",
+        "농촌 지역 폐쇄",
+        "수도권 인구 강제 이주"
+      ],
+      ans: 1,
+      char: "버즈",
+      explain: "정부는 공공기관을 지방으로 이전하여 지방에도 일자리를 만들고 사람들이 살 수 있도록 노력해요! 세종시가 대표적인 예예요."
+    },
+    {
+      q: "'고향사랑기부제'란 무엇인가요?",
+      opts: [
+        "고향 집을 국가에 기부하는 제도",
+        "자신이 살지 않는 지방자치단체에 기부하여 지역을 돕는 제도",
+        "농촌에서 도시로 이사를 돕는 제도",
+        "해외에서 고향으로 이민을 지원하는 제도"
+      ],
+      ans: 1,
+      char: "우디",
+      explain: "고향사랑기부제는 자신이 살고 있지 않은 지방자치단체에 기부하고, 세금 혜택과 지역 특산품을 받는 제도예요! 지역 경제를 살리는 데 도움이 돼요."
+    },
+    {
+      q: "과거 농업 사회에서 인구가 많이 모인 곳의 특징은?",
+      opts: [
+        "교통이 발달한 도시",
+        "공장이 많은 산업 지역",
+        "넓고 평탄한 농경지와 물이 풍부한 지역",
+        "해안가의 항구 도시"
+      ],
+      ans: 2,
+      char: "버즈",
+      explain: "농업 사회에서는 농사짓기 좋은 넓은 평야와 물이 풍부한 하천 주변에 사람들이 많이 모여 살았어요!"
+    },
+    {
+      q: "지역 균형 발전을 위한 지역 활성화 사업의 예가 아닌 것은?",
+      opts: [
+        "청년 마을 조성",
+        "지역 브랜딩 사업",
+        "수도권에 새 아파트 건설",
+        "지역 특산물 홍보"
+      ],
+      ans: 2,
+      char: "우디",
+      explain: "수도권 아파트 건설은 수도권 집중을 더욱 심화시켜요! 지역 활성화 사업은 지방을 살리는 청년 마을, 지역 브랜딩, 특산물 홍보 등이 있어요."
+    },
+    {
+      q: "인구 분포에 영향을 주는 인문적 요인이 아닌 것은?",
+      opts: [
+        "일자리",
+        "교육 시설",
+        "교통",
+        "토양의 비옥함"
+      ],
+      ans: 3,
+      char: "버즈",
+      explain: "토양의 비옥함은 자연적 요인이에요! 인문적 요인에는 일자리, 교육 시설, 교통, 의료 시설 등 사람이 만든 환경이 포함돼요."
+    }
+  ]
+};
+
+// =============================================
+//  MATCHING DATA
+// =============================================
+const matchData = [
+  { id: 1, term: "기후", def: "오랜 기간 평균 대기 상태" },
+  { id: 2, term: "태풍", def: "여름철 강한 비와 바람" },
+  { id: 3, term: "황사", def: "봄에 중국에서 날아오는 흙먼지" },
+  { id: 4, term: "인구 밀도", def: "1km2당 사람 수" },
+  { id: 5, term: "수도권 집중", def: "서울/경기 인구 과밀 현상" },
+  { id: 6, term: "고향사랑기부제", def: "지방에 기부해 지역을 돕는 제도" }
+];
+
+// =============================================
+//  SORT DATA
+// =============================================
+const sortData = {
+  zones: [
+    { id: "climate-problem", label: "기후 관련 자연재해" },
+    { id: "metro-problem", label: "수도권 집중 문제" },
+    { id: "rural-problem", label: "지방 인구 감소 문제" },
+    { id: "solution", label: "인구 불균형 해결 노력" }
+  ],
+  items: [
+    { id: "s1", text: "태풍 피해", zone: "climate-problem" },
+    { id: "s2", text: "집중 호우", zone: "climate-problem" },
+    { id: "s3", text: "폭설", zone: "climate-problem" },
+    { id: "s4", text: "주택 부족", zone: "metro-problem" },
+    { id: "s5", text: "교통 체증", zone: "metro-problem" },
+    { id: "s6", text: "학교 폐교", zone: "rural-problem" },
+    { id: "s7", text: "병원 감소", zone: "rural-problem" },
+    { id: "s8", text: "공공기관 지방 이전", zone: "solution" },
+    { id: "s9", text: "청년 마을 조성", zone: "solution" },
+    { id: "s10", text: "고향사랑기부제", zone: "solution" }
+  ]
+};
+
+// =============================================
+//  GAME STATE
+// =============================================
+let currentMode = '';
+let currentQuestions = [];
+let currentQIdx = 0;
+let score = 0;
+let hearts = 3;
+let combo = 0;
+let totalCoins = 0;
+let matchSelected = null;
+let matchPairs = [];
+let matchFound = 0;
+let matchTimer = null;
+let matchTimerVal = 60;
+let sortAnswers = {};
+
+// =============================================
+//  STARS GENERATOR
+// =============================================
+(function generateStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      animation-delay:${Math.random()*3}s;
+      animation-duration:${1.5+Math.random()*2}s;
+    `;
+    container.appendChild(s);
+  }
+})();
+
+// =============================================
+//  UTILS
+// =============================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+}
+
+function showToast(msg, dur=2500) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+function goHome() {
+  if (matchTimer) clearInterval(matchTimer);
+  showScreen('title');
+  startBGM();
+}
+
+// =============================================
+//  QUIZ GAME
+// =============================================
+function startQuiz(mode) {
+  currentMode = mode;
+  currentQuestions = [...quizData[mode]];
+  currentQIdx = 0;
+  score = 0;
+  hearts = 3;
+  combo = 0;
+  showScreen('quiz');
+  buildStageMap();
+  updateHUD();
+  loadQuestion();
+  startBGM();
+  playSelect();
+}
+
+function buildStageMap() {
+  const map = document.getElementById('stageMap');
+  map.innerHTML = '';
+  currentQuestions.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'stage-dot' + (i === 0 ? ' current' : '');
+    d.textContent = i+1;
+    d.id = 'dot-'+i;
+    map.appendChild(d);
+  });
+}
+
+function updateStageMap() {
+  currentQuestions.forEach((_,i) => {
+    const d = document.getElementById('dot-'+i);
+    if (!d) return;
+    d.className = 'stage-dot' + (i < currentQIdx ? ' done' : i === currentQIdx ? ' current' : '');
+  });
+}
+
+function updateHUD() {
+  document.getElementById('scoreDisplay').textContent = 'SCORE: ' + score;
+  const c = document.getElementById('comboDisplay');
+  c.textContent = 'COMBO x' + combo;
+  if (combo >= 3) c.style.color = '#e17055';
+  else if (combo >= 2) c.style.color = 'var(--gold)';
+  else c.style.color = 'rgba(255,255,255,0.6)';
+  const h = document.getElementById('heartsDisplay');
+  h.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const hEl = document.createElement('div');
+    hEl.className = 'heart' + (i >= hearts ? ' empty' : '');
+    h.appendChild(hEl);
+  }
+}
+
+function loadQuestion() {
+  const q = currentQuestions[currentQIdx];
+  const total = currentQuestions.length;
+  const pct = (currentQIdx / total) * 100;
+
+  document.getElementById('questionLabel').textContent = `QUESTION ${currentQIdx+1}/${total}`;
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('questionChar').textContent = q.char + ' 출제';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const grid = document.getElementById('optionsGrid');
+  grid.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span> ${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById('feedbackBox').classList.remove('show');
+  updateStageMap();
+}
+
+function selectAnswer(idx, btn) {
+  const q = currentQuestions[currentQIdx];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedbackBox');
+  const fbChar = document.getElementById('feedbackChar');
+  const fbText = document.getElementById('feedbackText');
+
+  if (idx === q.ans) {
+    btn.classList.add('correct');
+    combo++;
+    const pts = 10 * combo;
+    score += pts;
+    playCorrect();
+    playCoinSound();
+    fbChar.textContent = q.char + ': 정답이에요!';
+    fbText.innerHTML = `<strong style="color:var(--green)">+${pts}점!</strong> ${combo > 1 ? `<span style="color:var(--gold)">(콤보 x${combo}!)</span>` : ''}<br><br>${q.explain}`;
+    showToast(combo >= 3 ? 'MEGA COMBO! +' + pts + '점!' : '정답! +' + pts + '점!');
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    combo = 0;
+    hearts = Math.max(0, hearts - 1);
+    playWrong();
+    fbChar.textContent = q.char + ': 아쉬워요!';
+    fbText.innerHTML = `<strong style="color:var(--red)">오답!</strong> 정답은 <strong style="color:var(--green)">${q.opts[q.ans]}</strong>이에요.<br><br>${q.explain}`;
+    showToast('오답... 다음엔 잘 할 수 있어!');
+  }
+
+  updateHUD();
+  fb.classList.add('show');
+}
+
+function nextQuestion() {
+  currentQIdx++;
+  if (currentQIdx >= currentQuestions.length || hearts <= 0) {
+    showResult();
+  } else {
+    loadQuestion();
+    playSelect();
+  }
+}
+
+function replayGame() {
+  startQuiz(currentMode);
+}
+
+function showResult() {
+  showScreen('result');
+  playVictory();
+
+  const total = currentQuestions.length * 10;
+  const pct = Math.round((score / (total * 3)) * 100);
+  const stars = score >= total * 2 ? 3 : score >= total ? 2 : 1;
+
+  const starsDiv = document.getElementById('resultStars');
+  starsDiv.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-icon ' + (i < stars ? 'lit' : 'dim');
+    s.style.animationDelay = (i * 0.2) + 's';
+    starsDiv.appendChild(s);
+  }
+
+  document.getElementById('resultScore').textContent = score + '점';
+  document.getElementById('resultMsg').textContent =
+    stars === 3 ? '완벽해요! 우디가 최고라고 했어!' :
+    stars === 2 ? '잘 했어요! 버즈가 자랑스러워해요!' :
+    '아쉽지만 다시 도전해봐요!';
+  document.getElementById('resultDetail').innerHTML =
+    `정답 수: ${Math.floor(score/10 / Math.max(combo,1))}문제<br>최종 점수: <strong>${score}점</strong><br>
+    ${hearts > 0 ? '하트 ' + hearts + '개 남음!' : '하트를 모두 소진했어요.'}`;
+
+  const rc = document.getElementById('resultChar');
+  rc.innerHTML = `
+    <div>
+      <div class="char-woody"><div class="hat"></div><div class="head"><div class="eyes"><span></span><span></span></div><div class="mouth"></div></div><div class="body"></div><div class="legs"><span></span><span></span></div></div>
+      <div class="char-name">WOODY</div>
+    </div>
+    <div>
+      <div class="char-buzz" style="position:relative"><div class="wings"><span></span><span></span></div><div class="helmet"></div><div class="body"></div><div class="legs"><span></span><span></span></div></div>
+      <div class="char-name">BUZZ</div>
+    </div>
+  `;
+}
+
+// =============================================
+//  MATCHING GAME
+// =============================================
+function startMatching() {
+  matchFound = 0;
+  matchSelected = null;
+  matchPairs = [];
+  matchTimerVal = 60;
+  showScreen('match');
+  document.getElementById('matchScore').textContent = 'MATCH: 0/6';
+  document.getElementById('matchTimer').textContent = 'TIME: 60';
+  buildMatchGrid();
+  startMatchTimer();
+  playSelect();
+}
+
+function buildMatchGrid() {
+  const grid = document.getElementById('matchGrid');
+  grid.innerHTML = '';
+  const items = [];
+  matchData.forEach(d => {
+    items.push({ id: d.id, text: d.term, type: 'term' });
+    items.push({ id: d.id, text: d.def, type: 'def' });
+  });
+  // shuffle
+  for (let i = items.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  items.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.textContent = item.text;
+    card.dataset.id = item.id;
+    card.dataset.type = item.type;
+    card.dataset.idx = idx;
+    card.onclick = () => selectMatchCard(card);
+    grid.appendChild(card);
+  });
+}
+
+function selectMatchCard(card) {
+  if (card.classList.contains('matched')) return;
+  playSelect();
+
+  if (!matchSelected) {
+    matchSelected = card;
+    card.classList.add('selected');
+    return;
+  }
+
+  if (matchSelected === card) {
+    matchSelected.classList.remove('selected');
+    matchSelected = null;
+    return;
+  }
+
+  const a = matchSelected;
+  const b = card;
+  a.classList.remove('selected');
+
+  if (a.dataset.id === b.dataset.id && a.dataset.type !== b.dataset.type) {
+    a.classList.add('matched');
+    b.classList.add('matched');
+    matchFound++;
+    playCorrect();
+    document.getElementById('matchScore').textContent = `MATCH: ${matchFound}/6`;
+    showToast('매칭 성공!');
+    if (matchFound === 6) {
+      clearInterval(matchTimer);
+      setTimeout(() => {
+        showToast('모든 짝을 찾았어요! 완벽해!');
+        playVictory();
+      }, 500);
+    }
+  } else {
+    a.classList.add('wrong-select');
+    b.classList.add('wrong-select');
+    playWrong();
+    setTimeout(() => {
+      a.classList.remove('wrong-select');
+      b.classList.remove('wrong-select');
+    }, 500);
+  }
+
+  matchSelected = null;
+}
+
+function startMatchTimer() {
+  if (matchTimer) clearInterval(matchTimer);
+  matchTimer = setInterval(() => {
+    matchTimerVal--;
+    document.getElementById('matchTimer').textContent = 'TIME: ' + matchTimerVal;
+    if (matchTimerVal <= 10) {
+      document.getElementById('matchTimer').style.color = 'var(--red)';
+    }
+    if (matchTimerVal <= 0) {
+      clearInterval(matchTimer);
+      showToast('시간 초과! 다시 도전해봐요!');
+    }
+  }, 1000);
+}
+
+function resetMatching() {
+  clearInterval(matchTimer);
+  startMatching();
+}
+
+// =============================================
+//  SORT GAME
+// =============================================
+function startSort() {
+  sortAnswers = {};
+  showScreen('sort');
+  document.getElementById('sortScore').textContent = 'SORTED: 0';
+  buildSortGame();
+  playSelect();
+}
+
+function buildSortGame() {
+  const itemsDiv = document.getElementById('sortItems');
+  const zonesDiv = document.getElementById('sortZones');
+  itemsDiv.innerHTML = `<div style="font-family:var(--pixel);font-size:9px;color:var(--gold);margin-bottom:12px">분류할 항목</div>`;
+  zonesDiv.innerHTML = '';
+
+  // shuffle items
+  const items = [...sortData.items];
+  for (let i = items.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.textContent = item.text;
+    el.draggable = true;
+    el.dataset.id = item.id;
+    el.dataset.zone = item.zone;
+    el.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('id', item.id);
+      e.dataTransfer.setData('text', item.text);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('dragend', () => el.classList.remove('dragging'));
+    itemsDiv.appendChild(el);
+  });
+
+  sortData.zones.forEach(zone => {
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `<span class="drop-zone-label">${zone.label}</span>`;
+    const dz = document.createElement('div');
+    dz.className = 'drop-zone';
+    dz.dataset.zone = zone.id;
+    dz.textContent = '여기에 드래그';
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('drag-over');
+      const id = e.dataTransfer.getData('id');
+      const text = e.dataTransfer.getData('text');
+      sortAnswers[id] = zone.id;
+      dz.textContent = (dz.textContent === '여기에 드래그' ? '' : dz.textContent + ', ') + text;
+      dz.classList.add('filled');
+      playSelect();
+    });
+    wrap.appendChild(dz);
+    zonesDiv.appendChild(wrap);
+  });
+}
+
+function checkSort() {
+  let correct = 0;
+  sortData.items.forEach(item => {
+    if (sortAnswers[item.id] === item.zone) correct++;
+  });
+  const pct = Math.round((correct / sortData.items.length) * 100);
+  document.getElementById('sortScore').textContent = `SORTED: ${correct}/${sortData.items.length}`;
+  if (correct === sortData.items.length) {
+    playVictory();
+    showToast('완벽해요! 모두 맞혔어요!', 3000);
+  } else {
+    playWrong();
+    showToast(`${correct}개 정답! (${pct}%) 다시 도전해봐요!`, 3000);
+  }
+}
+
+// =============================================
+//  FLOATING MASCOT
+// =============================================
+const tips = [
+  "기후는 오랜 기간의 평균 날씨야!",
+  "우리나라 여름은 덥고 습해!",
+  "인구 밀도 = 1km2당 사람 수!",
+  "수도권에 인구 절반이 살아!",
+  "고향사랑기부제로 지방을 살리자!",
+  "태풍은 여름~초가을에 와!",
+  "황사는 봄에 중국에서 와!",
+  "공공기관 지방 이전으로 균형 발전!",
+];
+let tipIdx = 0;
+document.getElementById('floatMascot').addEventListener('click', () => {
+  const tip = document.getElementById('mascotTip');
+  tip.textContent = tips[tipIdx % tips.length];
+  tip.style.display = 'block';
+  tipIdx++;
+  playBeep(660, 0.1, 'sine', 0.1);
+  setTimeout(() => { tip.style.display = 'none'; }, 3000);
+});
+
+// =============================================
+//  INIT
+// =============================================
+startBGM();
+</script>
+</body>
+</html>
